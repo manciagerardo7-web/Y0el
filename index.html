@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para ti</title>
+    <style>
+        :root {
+            --color-lirio: #e1bee7;
+            --color-gerbera: #9c27b0;
+            --color-centro: #fbc02d;
+        }
+
+        body {
+            background-color: #f3e5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .mensaje {
+            color: #4a148c;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards;
+        }
+
+        .jardin {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Estructura Base de Flor */
+        .flor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0);
+            animation: crecer 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .tallo {
+            width: 8px;
+            height: 150px;
+            background: #2d5a27;
+            border-radius: 4px;
+        }
+
+        /* Estilo Lirio */
+        .lirio {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        .petalo-lirio {
+            position: absolute;
+            width: 40px;
+            height: 70px;
+            background: var(--color-lirio);
+            border-radius: 50% 50% 20% 20%;
+            left: 50%;
+            transform-origin: bottom center;
+            border: 1px solid #d1c4e9;
+        }
+
+        /* Estilo Gerbera */
+        .gerbera {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+        .petalo-gerbera {
+            position: absolute;
+            width: 12px;
+            height: 50px;
+            background: var(--color-gerbera);
+            border-radius: 10px;
+            left: 50%;
+            top: 50%;
+            transform-origin: bottom center;
+        }
+
+        .centro {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: var(--color-centro);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        /* Animaciones */
+        @keyframes crecer {
+            to { transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Delays para las flores */
+        .f1 { animation-delay: 0.5s; }
+        .f2 { animation-delay: 1s; }
+        .f3 { animation-delay: 1.5s; }
+        .f4 { animation-delay: 2s; }
+    </style>
+</head>
+<body>
+
+    <h1 class="mensaje">tus ojos son igual de lindos que las flores</h1>
+
+    <div class="jardin">
+        <div class="flor-container f1">
+            <div class="gerbera" id="g1"></div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor-container f2">
+            <div class="lirio" id="l1"></div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor-container f3">
+            <div class="gerbera" id="g2"></div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor-container f4">
+            <div class="gerbera" id="g3"></div>
+            <div class="tallo"></div>
+        </div>
+    </div>
+
+    <script>
+        function crearPetalos(id, clase, cantidad) {
+            const flor = document.getElementById(id);
+            for (let i = 0; i < cantidad; i++) {
+                const p = document.createElement('div');
+                p.classList.add(clase);
+                const angulo = (360 / cantidad) * i;
+                if(clase === 'petalo-gerbera') {
+                    p.style.transform = `translate(-50%, -100%) rotate(${angulo}deg)`;
+                } else {
+                    p.style.transform = `translateX(-50%) rotate(${angulo}deg)`;
+                }
+                flor.appendChild(p);
+            }
+            const centro = document.createElement('div');
+            centro.classList.add('centro');
+            flor.appendChild(centro);
+        }
+
+        // Generar pétalos al cargar
+        crearPetalos('g1', 'petalo-gerbera', 20);
+        crearPetalos('g2', 'petalo-
